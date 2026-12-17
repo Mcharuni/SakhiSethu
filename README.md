@@ -49,30 +49,35 @@
 
 ```text
 SakhiSethu/
-├── client/                         # React + Vite frontend
+├── client/                         # Frontend (React + Vite)
+│   ├── public/images/              # Official GoI National Initiatives photos (BBBP, PMUY, Lakhpati Didi, Nari Shakti)
 │   ├── src/
 │   │   ├── assets/                 # Hero botanical illustration
-│   │   ├── components/             # Navbar, BrandLogoMark, ProtectedRoute
+│   │   ├── components/             # Navbar, BrandLogoMark, InitiativeCard, ProtectedRoute, RevealOnScroll, ScrollProgressBar
 │   │   ├── pages/                  # Home, ResourcesList, ResourceDetails, AdminLogin, AdminDashboard, ResourceForm, NotFound
 │   │   ├── utils/                  # api.js (Fetch API helper), bookmarks.js
 │   │   ├── App.jsx
 │   │   ├── index.css
 │   │   └── main.jsx
 │   ├── .env.example
-│   ├── vercel.json
+│   ├── index.html
+│   ├── vite.config.js
 │   └── package.json
-├── server/                         # Node.js + Express backend
-│   ├── config/db.js                # MongoDB connection
-│   ├── middleware/authMiddleware.js
+├── server/                         # Backend (Node.js + Express + MongoDB)
+│   ├── config/                     # db.js, seedData.js, autoSeed.js
+│   ├── middleware/                 # authMiddleware.js (JWT + Admin role guard)
 │   ├── models/                     # User.js, Resource.js
 │   ├── routes/                     # authRoutes.js, resourceRoutes.js
 │   ├── seed.js                     # Seeds admin + 20 verified official resources (5 per category)
-│   ├── server.js
+│   ├── server.js                   # Express REST API + production static server
 │   ├── .env.example
 │   └── package.json
-├── screenshots/                    # Application screenshots embedded below
+├── screenshots/                    # Application & Postman API testing screenshots
+│   └── postman/                    # Verified Postman endpoint screenshots
 ├── docs/
 │   └── PROJECT_LIFECYCLE_GUIDE.md  # Full 6-phase documentation, testing & deployment guide
+├── package.json                    # Root Render build/start scripts
+├── render.yaml                     # Render single-service deployment blueprint
 ├── .gitignore
 └── README.md
 ```
@@ -180,6 +185,39 @@ Open `http://localhost:5173` in your browser.
 
 ### 8. Admin Dashboard (Statistics & Management Table)
 ![Admin Dashboard](screenshots/08-admin-dashboard.jpg)
+
+---
+
+## API Testing Screenshots (Postman)
+
+All public, protected, authentication, and CRUD REST API endpoints were tested and verified in Postman:
+
+### 1. Live Deployed Render Portal (`GET https://sakhisethu.onrender.com/` — `200 OK`)
+![Postman Live Render Check](screenshots/postman/01-live-render-check.png)
+
+### 2. Get All Resources (`GET /api/resources` — `200 OK`)
+![Postman Get All Resources](screenshots/postman/02-get-all-resources.png)
+
+### 3. Filter & Search Resources (`GET /api/resources?category=Helpline&search=181` — `200 OK`)
+![Postman Filter & Search](screenshots/postman/03-filter-search-resources.png)
+
+### 4. Get Single Resource by ID (`GET /api/resources/:id` — `200 OK`)
+![Postman Get Single Resource](screenshots/postman/04-get-single-resource.png)
+
+### 5. Security Test — Add Resource Without Token (`POST /api/resources` — `401 Unauthorized`)
+![Postman Unauthorized 401 Test](screenshots/postman/05-add-without-token-401.png)
+
+### 6. Admin Login & JWT Token Generation (`POST /api/auth/login` — `200 OK`)
+![Postman Admin Login JWT](screenshots/postman/06-admin-login-jwt.png)
+
+### 7. Verify Admin Bearer Token (`GET /api/auth/me` — `200 OK`)
+![Postman Verify Admin Token](screenshots/postman/07-verify-admin-token.png)
+
+### 8. Add New Resource with Admin JWT (`POST /api/resources` — `201 Created`)
+![Postman Add Resource 201](screenshots/postman/08-add-resource-201.png)
+
+### 9. Update Resource with Admin JWT (`PUT /api/resources/:id` — `200 OK`)
+![Postman Update Resource 200](screenshots/postman/09-update-resource-200.png)
 
 ---
 
