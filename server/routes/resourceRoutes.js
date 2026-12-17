@@ -1,7 +1,7 @@
 const express = require('express');
 const mongoose = require('mongoose');
 const Resource = require('../models/Resource');
-const protectAdmin = require('../middleware/authMiddleware');
+const { protectAdmin } = require('../middleware/authMiddleware');
 
 const router = express.Router();
 

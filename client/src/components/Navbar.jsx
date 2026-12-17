@@ -1,8 +1,16 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link, NavLink, useNavigate, useLocation } from 'react-router-dom';
-import { Search, ChevronDown, ShieldAlert, X, Bookmark, LogOut, LayoutDashboard } from 'lucide-react';
+import {
+  Search,
+  ChevronDown,
+  ShieldAlert,
+  X,
+  Bookmark,
+  LogOut,
+  LayoutDashboard
+} from 'lucide-react';
 import BrandLogoMark from './BrandLogoMark';
-import { getToken, clearAuthSession } from '../utils/api';
+import { getToken, getStoredUser, clearAuthSession } from '../utils/api';
 
 const RESOURCE_MENU = [
   { label: 'All Verified Resources', to: '/resources' },
@@ -16,7 +24,10 @@ const RESOURCE_MENU = [
 export default function Navbar() {
   const navigate = useNavigate();
   const location = useLocation();
-  const [isAdmin, setIsAdmin] = useState(Boolean(getToken()));
+  const [adminUser, setAdminUser] = useState(() => {
+    const u = getStoredUser();
+    return getToken() && u?.role === 'admin' ? u : null;
+  });
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [quickQuery, setQuickQuery] = useState('');
@@ -25,7 +36,10 @@ export default function Navbar() {
   const escPressTimeRef = useRef(0);
 
   useEffect(() => {
-    const syncAuth = () => setIsAdmin(Boolean(getToken()));
+    const syncAuth = () => {
+      const u = getStoredUser();
+      setAdminUser(getToken() && u?.role === 'admin' ? u : null);
+    };
     window.addEventListener('sakhi-auth-change', syncAuth);
     window.addEventListener('storage', syncAuth);
     return () => {
@@ -34,13 +48,11 @@ export default function Navbar() {
     };
   }, []);
 
-  // Close menus on route change
   useEffect(() => {
     setDropdownOpen(false);
     setSearchOpen(false);
   }, [location.pathname, location.search]);
 
-  // Close dropdown when clicking outside
   useEffect(() => {
     const handleOutside = (e) => {
       if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
@@ -51,7 +63,6 @@ export default function Navbar() {
     return () => document.removeEventListener('mousedown', handleOutside);
   }, []);
 
-  // Quick-exit double-Esc shortcut for user safety
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
@@ -77,7 +88,7 @@ export default function Navbar() {
 
   const handleLogout = () => {
     clearAuthSession();
-    navigate('/admin/login');
+    navigate('/');
   };
 
   const handleQuickSearch = (e) => {
@@ -90,6 +101,8 @@ export default function Navbar() {
   const handleQuickExit = () => {
     window.location.replace('https://www.google.com');
   };
+
+  const isAdmin = Boolean(adminUser);
 
   return (
     <header className="site-header">
@@ -190,7 +203,7 @@ export default function Navbar() {
               </div>
             ) : (
               <Link to="/admin/login" className="btn-plum">
-                Login
+                Admin Login
               </Link>
             )}
           </div>

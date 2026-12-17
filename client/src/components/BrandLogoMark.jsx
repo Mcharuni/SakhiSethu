@@ -6,6 +6,7 @@ export default function BrandLogoMark({ size = 38 }) {
       viewBox="0 0 64 64"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
+      className="brand-emblem-svg"
       aria-hidden="true"
     >
       {/* Soft blush backdrop */}

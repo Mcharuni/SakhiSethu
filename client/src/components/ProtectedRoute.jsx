@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Navigate } from 'react-router-dom';
-import { apiRequest, getToken, clearAuthSession } from '../utils/api';
+import { apiRequest, getToken, setAuthSession, clearAuthSession } from '../utils/api';
 
 export default function ProtectedRoute({ children }) {
   const token = getToken();
@@ -14,16 +14,23 @@ export default function ProtectedRoute({ children }) {
 
     let cancelled = false;
     apiRequest('/auth/me', { auth: true })
-      .then(() => {
-        if (!cancelled) setStatus('authorized');
+      .then((data) => {
+        if (cancelled) return;
+        const account = data?.admin || data?.user;
+        if (account && account.role === 'admin') {
+          setAuthSession(token, account);
+          setStatus('authorized');
+        } else {
+          setStatus('forbidden');
+        }
       })
       .catch((err) => {
+        if (cancelled) return;
         if (err.status === 401 || err.status === 403) {
           clearAuthSession();
-          if (!cancelled) setStatus('unauthorized');
+          setStatus('unauthorized');
         } else {
-          // If server is temporarily unreachable, keep session so user sees error cleanly
-          if (!cancelled) setStatus('authorized');
+          setStatus('unauthorized');
         }
       });
 
@@ -34,13 +41,17 @@ export default function ProtectedRoute({ children }) {
 
   if (status === 'checking') {
     return (
-      <div className="container">
+      <main className="container">
         <div className="status-card">
           <div className="spinner" />
           <p>Verifying administrator session...</p>
         </div>
-      </div>
+      </main>
     );
+  }
+
+  if (status === 'forbidden') {
+    return <Navigate to="/resources" replace />;
   }
 
   return status === 'authorized' ? children : <Navigate to="/admin/login" replace />;

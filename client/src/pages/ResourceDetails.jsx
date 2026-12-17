@@ -62,8 +62,9 @@ export default function ResourceDetails() {
     setTimeout(() => setCopied(false), 1800);
   };
 
-  const handleToggleBookmark = () => {
-    setSavedIds(toggleSavedId(id));
+  const handleToggleBookmark = async () => {
+    const updated = await toggleSavedId(id);
+    setSavedIds(updated);
   };
 
   if (loading) {

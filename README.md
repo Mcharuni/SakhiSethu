@@ -19,8 +19,8 @@
 
 ### Visitor Features (No Login Required)
 - **Top Slogan & 24x7 Emergency Strip:** Displays the portal slogan *“Yatra naryantu pujyante ramante tatra devata”*, one-click emergency numbers (`181`, `1091`, `112`), and a **Quick Exit** safety button (click or press `Esc` twice).
-- **Home Page:** Overview hero section, 4 category quick-access cards (*Rights*, *Schemes*, *Helplines*, *Support*) with live counts, a 24x7 National Helplines quick-dial bar, and featured verified resources.
-- **Resources Directory:** Filter by category (*Women's Rights*, *Schemes*, *Helplines*, *Organizations*, or *Saved* bookmarks), search by title/keyword, sort by newest or alphabetical (A–Z), and one-click phone number copy.
+- **Editorial Overview Home Page:** Features an asymmetric *Jharokha*-arched hero with kinetic typography & scroll-reveal animations, a 4-pillar Bento overview (*Women's Rights*, *Government Schemes*, *24x7 Helplines*, *Support Organizations*), the **National Initiatives for Women** showcase (BBBP, PMUY, Lakhpati Didi, Nari Shakti Vandan Adhiniyam with official Government of India photographs in `client/public/images/` and automatic fallback), and a compact **Home Page Overview** trust summary strip.
+- **Resources Directory (`/resources`):** Openly accessible without login—includes the 24x7 National Emergency & Legal Aid Helplines quick-dial hub, category filters (*Women's Rights*, *Schemes*, *Helplines*, *Organizations*, or *Saved* bookmarks), search by title/keyword, sort by newest or alphabetical (A–Z), and one-click phone number copy.
 - **Resource Details Page:** Full verified description, click-to-call (`tel:`), copy contact number, official external website link, bookmark toggle (`localStorage`), print-friendly guide (`window.print()`), and related resources.
 
 ### Admin Features (JWT Protected)

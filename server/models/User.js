@@ -23,9 +23,15 @@ const userSchema = new mongoose.Schema(
     },
     role: {
       type: String,
-      enum: ['admin'],
-      default: 'admin'
-    }
+      enum: ['user', 'admin'],
+      default: 'user'
+    },
+    savedResources: [
+      {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'Resource'
+      }
+    ]
   },
   { timestamps: true }
 );

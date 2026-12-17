@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { Lock, Eye, EyeOff, AlertCircle } from 'lucide-react';
-import { apiRequest, getToken, setAuthSession } from '../utils/api';
+import { useNavigate, Link } from 'react-router-dom';
+import { Lock, Eye, EyeOff, AlertCircle, ArrowLeft } from 'lucide-react';
+import { apiRequest, getStoredUser, getToken, setAuthSession } from '../utils/api';
 
 export default function AdminLogin() {
   const [email, setEmail] = useState('');
@@ -12,7 +12,8 @@ export default function AdminLogin() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (getToken()) {
+    const user = getStoredUser();
+    if (getToken() && user?.role === 'admin') {
       navigate('/admin/dashboard', { replace: true });
     }
   }, [navigate]);
@@ -31,10 +32,14 @@ export default function AdminLogin() {
         method: 'POST',
         body: JSON.stringify({ email: email.trim(), password })
       });
-      setAuthSession(data.token, data.admin);
+      const account = data.admin || data.user;
+      if (account && account.role && account.role !== 'admin') {
+        return setError('This account does not have administrator privileges.');
+      }
+      setAuthSession(data.token, { ...(account || {}), role: 'admin' });
       navigate('/admin/dashboard', { replace: true });
     } catch (err) {
-      setError(err.message || 'Invalid credentials or server connection error.');
+      setError(err.message || 'Invalid admin credentials or server connection error.');
     } finally {
       setSubmitting(false);
     }
@@ -42,13 +47,19 @@ export default function AdminLogin() {
 
   return (
     <main className="container">
+      <div style={{ maxWidth: '470px', margin: '0 auto 10px' }}>
+        <Link to="/" className="back-link" style={{ marginBottom: 0 }}>
+          <ArrowLeft size={16} /> Back to Home
+        </Link>
+      </div>
+
       <div className="form-card login-card">
         <div className="login-icon-badge">
           <Lock size={26} color="#60365F" />
         </div>
         <h1 className="form-heading">Admin Portal Login</h1>
         <p className="form-subheading">
-          Authorized access to add, update, and manage verified SakhiSethu resources.
+          Authorized administrator access to add, update, and manage verified SakhiSethu resources.
         </p>
 
         {error && (
@@ -82,7 +93,7 @@ export default function AdminLogin() {
                 autoComplete="current-password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder="Enter your password"
+                placeholder="Enter admin password"
               />
               <button
                 type="button"
@@ -96,12 +107,13 @@ export default function AdminLogin() {
           </div>
 
           <button type="submit" className="btn-plum btn-full" disabled={submitting}>
-            {submitting ? 'Signing In...' : 'Sign In to Dashboard'}
+            {submitting ? 'Signing In...' : 'Sign In to Admin Dashboard'}
           </button>
         </form>
 
         <p className="login-visitor-note">
-          Visitors do not need an account—all rights, schemes, helplines, and support organizations are publicly accessible.
+          Visitors do not need to log in—all women&apos;s rights, government schemes, helplines, and
+          support organizations are openly accessible.
         </p>
       </div>
     </main>

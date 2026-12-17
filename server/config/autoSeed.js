@@ -7,8 +7,8 @@ const { verifiedResources } = require('./seedData');
 // are populated automatically without ever overwriting existing admin/resource data.
 const seedIfEmpty = async () => {
   try {
-    const userCount = await User.countDocuments();
-    if (userCount === 0) {
+    const adminCount = await User.countDocuments({ role: 'admin' });
+    if (adminCount === 0) {
       const hashedPassword = await bcrypt.hash('Admin@123', 10);
       await User.create({
         name: 'SakhiSethu Admin',
