@@ -127,13 +127,13 @@ export default function ResourcesList() {
     <main className="container">
       {/* 24x7 National Emergency & Legal Aid Helplines Quick-Dial Bar */}
       <RevealOnScroll variant="up">
-        <section className="plum-spotlight-section" style={{ marginBottom: '28px', padding: '28px 30px' }}>
-          <div className="plum-spotlight-head" style={{ marginBottom: '18px' }}>
+        <section className="plum-spotlight-section plum-spotlight-compact">
+          <div className="plum-spotlight-head">
             <div>
               <span className="spotlight-eyebrow">
                 <span className="pulse-dot pulse-dot-gold" /> Active Round-the-Clock Nationwide &bull; Free &amp; Confidential
               </span>
-              <h2 style={{ fontSize: '1.55rem' }}>24x7 National Emergency &amp; Legal Aid Helplines</h2>
+              <h2>24x7 National Emergency &amp; Legal Aid Helplines</h2>
             </div>
           </div>
 

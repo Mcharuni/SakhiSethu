@@ -193,19 +193,19 @@ export default function AdminDashboard() {
             <tbody>
               {filtered.map((item) => (
                 <tr key={item._id}>
-                  <td className="table-title-cell">{item.title}</td>
-                  <td>
+                  <td className="table-title-cell" data-label="Title">{item.title}</td>
+                  <td data-label="Category">
                     <span className={`badge badge-${item.category.toLowerCase()}`}>
                       {item.category}
                     </span>
                   </td>
-                  <td>{item.contactNumber || '—'}</td>
-                  <td>
+                  <td data-label="Contact">{item.contactNumber || '—'}</td>
+                  <td data-label="Date Added">
                     {item.dateAdded
                       ? new Date(item.dateAdded).toLocaleDateString('en-IN')
                       : '—'}
                   </td>
-                  <td>
+                  <td data-label="Actions">
                     <div className="table-actions">
                       <Link
                         to={`/resources/${item._id}`}

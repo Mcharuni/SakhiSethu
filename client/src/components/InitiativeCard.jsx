@@ -3,6 +3,7 @@ import { ExternalLink, Sparkles } from 'lucide-react';
 
 export default function InitiativeCard({ initiative }) {
   const [imgFailed, setImgFailed] = useState(false);
+  const FallbackIcon = initiative.icon || Sparkles;
 
   return (
     <article className="initiative-card">
@@ -18,14 +19,12 @@ export default function InitiativeCard({ initiative }) {
         ) : (
           <div className="initiative-fallback" aria-label={initiative.alt}>
             <div className="initiative-fallback-orb" />
-            <span className="initiative-fallback-emoji" aria-hidden="true">
-              {initiative.emoji}
-            </span>
-            <span className="initiative-fallback-badge">{initiative.badge}</span>
+            <div className="initiative-fallback-icon" aria-hidden="true">
+              <FallbackIcon size={30} color="#60365F" strokeWidth={1.8} />
+            </div>
             <span className="initiative-fallback-title">{initiative.title}</span>
           </div>
         )}
-        <span className="initiative-float-badge">{initiative.badge}</span>
       </div>
 
       <div className="initiative-body">
@@ -33,7 +32,7 @@ export default function InitiativeCard({ initiative }) {
         <p className="initiative-desc">{initiative.description}</p>
 
         <div className="initiative-highlight">
-          <Sparkles size={14} />
+          <Sparkles size={14} className="initiative-highlight-icon" aria-hidden="true" />
           <span>{initiative.highlight}</span>
         </div>
 

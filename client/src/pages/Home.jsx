@@ -9,7 +9,10 @@ import {
   ShieldCheck,
   LockOpen,
   Headphones,
-  Sparkles
+  Sparkles,
+  GraduationCap,
+  Flame,
+  Briefcase
 } from 'lucide-react';
 import heroWoman from '../assets/hero-woman.jpg';
 import RevealOnScroll from '../components/RevealOnScroll';
@@ -22,7 +25,6 @@ const CATEGORY_OVERVIEW = [
     index: '01',
     key: 'Rights',
     label: "Women's Rights",
-    emoji: '⚖️',
     subtitle: 'Verified Indian legal protections, workplace safety laws & free legal aid rights.',
     tags: ['PWDVA 2005', 'POSH Act', 'Free Legal Aid'],
     className: 'bento-rights',
@@ -33,7 +35,6 @@ const CATEGORY_OVERVIEW = [
     index: '02',
     key: 'Scheme',
     label: 'Government Schemes',
-    emoji: '🏛️',
     subtitle: 'Central welfare, maternity benefits, shelter & women entrepreneurship programs.',
     tags: ['Mission Shakti', 'PMMVY', 'PMUY'],
     className: 'bento-schemes',
@@ -44,7 +45,6 @@ const CATEGORY_OVERVIEW = [
     index: '03',
     key: 'Helpline',
     label: '24x7 Helplines',
-    emoji: '📞',
     subtitle: 'Verified toll-free crisis, police, cyber safety & mental health emergency lines.',
     tags: ['Women 181', 'Emergency 112', 'Cyber 1930'],
     className: 'bento-helplines',
@@ -55,7 +55,6 @@ const CATEGORY_OVERVIEW = [
     index: '04',
     key: 'Organization',
     label: 'Support Organizations',
-    emoji: '🤝',
     subtitle: 'Statutory national commissions, legal aid authorities & trusted support NGOs.',
     tags: ['NCW', 'NALSA', 'SEWA'],
     className: 'bento-support',
@@ -68,8 +67,7 @@ const NATIONAL_INITIATIVES = [
   {
     id: 'bbbp',
     title: 'Beti Bachao Beti Padhao (BBBP)',
-    badge: 'Education & Protection',
-    emoji: '🌸',
+    icon: GraduationCap,
     image: '/images/bbbp.jpg',
     alt: 'Beti Bachao Beti Padhao initiative supporting girl child education',
     description:
@@ -80,8 +78,7 @@ const NATIONAL_INITIATIVES = [
   {
     id: 'pmuy',
     title: 'Pradhan Mantri Ujjwala Yojana (PMUY)',
-    badge: 'Health & Welfare',
-    emoji: '🔥',
+    icon: Flame,
     image: '/images/ujjwala.jpg',
     alt: 'Prime Minister Ujjwala Yojana providing clean cooking fuel to women',
     description:
@@ -92,8 +89,7 @@ const NATIONAL_INITIATIVES = [
   {
     id: 'lakhpati-didi',
     title: 'Lakhpati Didi Initiative',
-    badge: 'Financial Independence',
-    emoji: '💼',
+    icon: Briefcase,
     image: '/images/lakhpati-didi.jpg',
     alt: 'Women self-help group members under Lakhpati Didi initiative',
     description:
@@ -104,8 +100,7 @@ const NATIONAL_INITIATIVES = [
   {
     id: 'nari-shakti',
     title: 'Nari Shakti Vandan Adhiniyam',
-    badge: 'Leadership & Rights',
-    emoji: '🏛️',
+    icon: Landmark,
     image: '/images/nari-shakti.jpg',
     alt: 'Nari Shakti women leadership and empowerment in India',
     description:
@@ -118,19 +113,16 @@ const NATIONAL_INITIATIVES = [
 const TRUST_HIGHLIGHTS = [
   {
     icon: ShieldCheck,
-    emoji: '🛡️',
     title: '100% Verified Official Sources',
     description: 'Curated from ministries, India Code, and national commissions.'
   },
   {
     icon: LockOpen,
-    emoji: '🔓',
     title: 'Zero Login Barriers',
     description: 'Access helplines, legal rights, and schemes privately and instantly.'
   },
   {
     icon: Headphones,
-    emoji: '📞',
     title: '24x7 Crisis Support',
     description: 'Direct toll-free access to 181, 1091, 112, and NALSA legal aid.'
   }
@@ -190,13 +182,15 @@ export default function Home() {
         </div>
 
         <div className="hero-arch-stage">
-          <div className="hero-arch-ring" aria-hidden="true" />
-          <div className="hero-arch-frame">
-            <img
-              src={heroWoman}
-              alt="Serene botanical illustration representing women's dignity, safety, and strength"
-              className="hero-arch-img"
-            />
+          <div className="hero-arch-portrait">
+            <div className="hero-arch-ring" aria-hidden="true" />
+            <div className="hero-arch-frame">
+              <img
+                src={heroWoman}
+                alt="Serene botanical illustration representing women's dignity, safety, and strength"
+                className="hero-arch-img"
+              />
+            </div>
           </div>
 
           <div className="hero-float-chip hero-float-top">
@@ -207,7 +201,7 @@ export default function Home() {
           </div>
 
           <div className="hero-float-chip hero-float-bottom">
-            <span aria-hidden="true">🛡️</span>
+            <ShieldCheck size={15} color="#60365F" strokeWidth={2.1} aria-hidden="true" />
             <span>Open to All &bull; No Login Needed</span>
           </div>
         </div>
@@ -247,9 +241,6 @@ export default function Home() {
                     <div className="bento-icon-wrap">
                       <Icon size={26} color={card.iconColor} strokeWidth={1.9} />
                     </div>
-                    <span className="bento-emoji" aria-hidden="true">
-                      {card.emoji}
-                    </span>
                   </div>
 
                   <h3 className="bento-title">{card.label}</h3>
@@ -318,12 +309,7 @@ export default function Home() {
                     <Icon size={22} color="#60365F" />
                   </div>
                   <div>
-                    <h3 className="trust-item-title">
-                      <span className="trust-emoji" aria-hidden="true">
-                        {item.emoji}
-                      </span>{' '}
-                      {item.title}
-                    </h3>
+                    <h3 className="trust-item-title">{item.title}</h3>
                     <p className="trust-item-desc">{item.description}</p>
                   </div>
                 </div>

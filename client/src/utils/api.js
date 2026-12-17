@@ -1,5 +1,6 @@
-const API_BASE =
+const rawApiBase =
   import.meta.env.VITE_API_URL || (import.meta.env.PROD ? '/api' : 'http://localhost:5000/api');
+const API_BASE = rawApiBase.replace(/\/+$/, '');
 
 export const getToken = () => localStorage.getItem('sakhiToken');
 

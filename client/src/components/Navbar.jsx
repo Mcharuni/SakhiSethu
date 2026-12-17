@@ -5,6 +5,7 @@ import {
   ChevronDown,
   ShieldAlert,
   X,
+  Menu,
   Bookmark,
   LogOut,
   LayoutDashboard
@@ -30,8 +31,11 @@ export default function Navbar() {
   });
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileResourcesOpen, setMobileResourcesOpen] = useState(false);
   const [quickQuery, setQuickQuery] = useState('');
   const dropdownRef = useRef(null);
+  const navWrapperRef = useRef(null);
   const searchInputRef = useRef(null);
   const escPressTimeRef = useRef(0);
 
@@ -51,12 +55,17 @@ export default function Navbar() {
   useEffect(() => {
     setDropdownOpen(false);
     setSearchOpen(false);
+    setMobileMenuOpen(false);
+    setMobileResourcesOpen(false);
   }, [location.pathname, location.search]);
 
   useEffect(() => {
     const handleOutside = (e) => {
       if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
         setDropdownOpen(false);
+      }
+      if (navWrapperRef.current && !navWrapperRef.current.contains(e.target)) {
+        setMobileMenuOpen(false);
       }
     };
     document.addEventListener('mousedown', handleOutside);
@@ -73,11 +82,22 @@ export default function Navbar() {
           escPressTimeRef.current = now;
           setDropdownOpen(false);
           setSearchOpen(false);
+          setMobileMenuOpen(false);
         }
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
+
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth > 860) {
+        setMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
   }, []);
 
   useEffect(() => {
@@ -88,7 +108,24 @@ export default function Navbar() {
 
   const handleLogout = () => {
     clearAuthSession();
+    setMobileMenuOpen(false);
     navigate('/');
+  };
+
+  const handleToggleSearch = () => {
+    setSearchOpen((prev) => {
+      const next = !prev;
+      if (next) setMobileMenuOpen(false);
+      return next;
+    });
+  };
+
+  const handleToggleMobileMenu = () => {
+    setMobileMenuOpen((prev) => {
+      const next = !prev;
+      if (next) setSearchOpen(false);
+      return next;
+    });
   };
 
   const handleQuickSearch = (e) => {
@@ -130,7 +167,7 @@ export default function Navbar() {
         </div>
       </div>
 
-      <div className="navbar-wrapper">
+      <div className="navbar-wrapper" ref={navWrapperRef}>
         <nav className="navbar" aria-label="Primary Navigation">
           <Link to="/" className="brand-logo">
             <BrandLogoMark size={40} />
@@ -185,8 +222,9 @@ export default function Navbar() {
             <button
               type="button"
               className="icon-search-btn"
-              onClick={() => setSearchOpen((prev) => !prev)}
+              onClick={handleToggleSearch}
               aria-label="Toggle quick search"
+              aria-expanded={searchOpen}
               title="Search verified resources"
             >
               {searchOpen ? <X size={18} /> : <Search size={18} />}
@@ -207,7 +245,94 @@ export default function Navbar() {
               </Link>
             )}
           </div>
+
+          <div className="nav-mobile-controls">
+            <button
+              type="button"
+              className="icon-search-btn"
+              onClick={handleToggleSearch}
+              aria-label="Toggle quick search"
+              aria-expanded={searchOpen}
+              title="Search verified resources"
+            >
+              {searchOpen ? <X size={18} /> : <Search size={18} />}
+            </button>
+            <button
+              type="button"
+              className="mobile-menu-btn"
+              onClick={handleToggleMobileMenu}
+              aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-nav-drawer"
+            >
+              {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+            </button>
+          </div>
         </nav>
+
+        {mobileMenuOpen && (
+          <div id="mobile-nav-drawer" className="mobile-nav-drawer" role="region" aria-label="Mobile Navigation">
+            <NavLink
+              to="/"
+              end
+              className={({ isActive }) => (isActive ? 'mobile-nav-link active' : 'mobile-nav-link')}
+            >
+              Home
+            </NavLink>
+
+            <button
+              type="button"
+              className={`mobile-nav-accordion-btn ${location.pathname.startsWith('/resources') ? 'active' : ''}`}
+              onClick={() => setMobileResourcesOpen((prev) => !prev)}
+              aria-expanded={mobileResourcesOpen}
+            >
+              <span>Resources</span>
+              <ChevronDown size={16} className={mobileResourcesOpen ? 'chevron-rotated' : ''} />
+            </button>
+
+            {mobileResourcesOpen && (
+              <div className="mobile-sublinks">
+                {RESOURCE_MENU.map((item) => (
+                  <Link key={item.label} to={item.to} className="mobile-sublink">
+                    {item.icon && <item.icon size={15} aria-hidden="true" />}
+                    <span>{item.label}</span>
+                  </Link>
+                ))}
+              </div>
+            )}
+
+            <Link
+              to="/resources?category=Scheme"
+              className={`mobile-nav-link ${location.search.includes('category=Scheme') ? 'active' : ''}`}
+            >
+              Schemes
+            </Link>
+
+            <Link
+              to="/resources?category=Helpline"
+              className={`mobile-nav-link ${location.search.includes('category=Helpline') ? 'active' : ''}`}
+            >
+              Helplines
+            </Link>
+
+            <div className="mobile-nav-footer">
+              {isAdmin ? (
+                <>
+                  <Link to="/admin/dashboard" className="btn-outline-plum btn-full">
+                    <LayoutDashboard size={16} /> Dashboard
+                  </Link>
+                  <button type="button" onClick={handleLogout} className="btn-plum btn-full">
+                    <LogOut size={15} /> Logout
+                  </button>
+                </>
+              ) : (
+                <Link to="/admin/login" className="btn-plum btn-full">
+                  Admin Login
+                </Link>
+              )}
+            </div>
+          </div>
+        )}
 
         {searchOpen && (
           <form className="navbar-quick-search" onSubmit={handleQuickSearch}>
