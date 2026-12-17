@@ -25,8 +25,8 @@ export default function RevealOnScroll({
         });
       },
       {
-        threshold: 0.12,
-        rootMargin: '0px 0px -36px 0px'
+        threshold: 0.04,
+        rootMargin: '0px 0px -12px 0px'
       }
     );
 
