@@ -162,28 +162,34 @@ Open `http://localhost:5173` in your browser.
 
 ## Application Screenshots
 
-### 1. Home Page
-![Home Page](screenshots/01-home-page.png)
+### 1. Home Page (Updated Editorial Hero)
+![Home Page](screenshots/01-home-page.jpg)
 
-### 2. Support & Awareness Directory — All Resources
+### 2. Four Pillars of Verified Support (Home Overview)
+![Four Pillars of Verified Support](screenshots/01b-four-pillars.jpg)
+
+### 3. National Initiatives for Women (Official Government of India Spotlight)
+![National Initiatives for Women](screenshots/01c-national-initiatives.jpg)
+
+### 4. Support & Awareness Directory — All Resources
 ![All Resources Directory](screenshots/02-resources-all.png)
 
-### 3. Resources List — Women's Rights Category Filter
+### 5. Resources List — Women's Rights Category Filter
 ![Women's Rights Filter](screenshots/03-resources-rights.png)
 
-### 4. Resources List — Government Schemes Category Filter (A–Z Sort)
+### 6. Resources List — Government Schemes Category Filter (A–Z Sort)
 ![Government Schemes Filter](screenshots/04-resources-schemes.png)
 
-### 5. Resources List — 24x7 Helplines Category Filter
+### 7. Resources List — 24x7 Helplines Category Filter
 ![Helplines Filter](screenshots/05-resources-helplines.png)
 
-### 6. Resources List — Support Organizations Category Filter
+### 8. Resources List — Support Organizations Category Filter
 ![Support Organizations Filter](screenshots/06-resources-organizations.jpg)
 
-### 7. Admin Portal Login
+### 9. Admin Portal Login
 ![Admin Portal Login](screenshots/07-admin-login.jpg)
 
-### 8. Admin Dashboard (Statistics & Management Table)
+### 10. Admin Dashboard (Statistics & Management Table)
 ![Admin Dashboard](screenshots/08-admin-dashboard.jpg)
 
 ---
