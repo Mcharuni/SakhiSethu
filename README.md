@@ -5,7 +5,8 @@
 
 - **Project Type:** Individual
 - **Repository:** https://github.com/Mcharuni/SakhiSethu
-- **Live Application / Demo:** Runs locally on `http://localhost:5173` (frontend) and `http://localhost:5000` (backend); ready for cloud deployment on MongoDB Atlas + Render + Vercel (see [docs/PROJECT_LIFECYCLE_GUIDE.md](docs/PROJECT_LIFECYCLE_GUIDE.md)).
+- **Live Application:** https://sakhisethu.onrender.com/
+- **Live Health Check API:** https://sakhisethu.onrender.com/api/health
 
 ---
 
